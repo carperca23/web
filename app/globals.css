@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-canvas: #05080c;
+  --color-panel: #0c1219;
+  --color-panel-2: #121922;
+  --color-line: #1e2830;
+  --color-line-strong: #2c3946;
+  --color-ink: #e8edf3;
+  --color-ink-muted: #93a4b3;
+  --color-ink-faint: #566677;
+  --color-accent: #5aa9ff;
+  --color-accent-2: #8fc4ff;
+  --color-accent-soft: #14243a;
+  --color-amber: #e7b24d;
+  --color-amber-soft: #2e2415;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-canvas: var(--color-canvas);
+  --color-panel: var(--color-panel);
+  --color-panel-2: var(--color-panel-2);
+  --color-line: var(--color-line);
+  --color-line-strong: var(--color-line-strong);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-faint: var(--color-ink-faint);
+  --color-accent: var(--color-accent);
+  --color-accent-2: var(--color-accent-2);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-amber: var(--color-amber);
+  --color-amber-soft: var(--color-amber-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-canvas);
+}
+
+/* Blueprint-style background grid, applied on a fixed layer */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, black 45%, transparent 90%);
+}
+
+.text-glow {
+  text-shadow:
+    0 1px 3px rgb(0 0 0 / 70%),
+    0 2px 18px rgb(0 0 0 / 55%),
+    0 0 40px color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+.text-contrast {
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 75%),
+    0 2px 12px rgb(0 0 0 / 55%);
+}
+
+.section-heading-index::before {
+  content: attr(data-index);
+  color: var(--color-accent);
+  margin-right: 0.75rem;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+}
+
+[data-reveal].is-visible {
+  animation: reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
