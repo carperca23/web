@@ -20,7 +20,7 @@ export function Experience() {
 
         <div className="space-y-6">
           {experience.map((job, i) => (
-            <Reveal key={job.company} delay={i * 100}>
+            <Reveal key={`${job.company}-${job.startDate}`}delay={i * 100}>
               <BorderGlow className="group" {...cardGlow}>
                 <article className="p-6 sm:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
@@ -51,14 +51,16 @@ export function Experience() {
 
                   <p className="mt-4 text-sm text-ink-muted">{job.summary}</p>
 
-                  <ul className="mt-4 space-y-2">
-                    {job.bullets.map((bullet) => (
-                      <li key={bullet} className="flex gap-2.5 text-sm leading-relaxed text-ink-muted">
-                        <span className="mt-2 size-1 shrink-0 rounded-full bg-ink-faint" />
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
+                  {job.bullets.length > 0 && (
+                    <ul className="mt-4 space-y-2">
+                      {job.bullets.map((bullet) => (
+                        <li key={bullet} className="flex gap-2.5 text-sm leading-relaxed text-ink-muted">
+                          <span className="mt-2 size-1 shrink-0 rounded-full bg-ink-faint" />
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {job.tags.map((tag) => (

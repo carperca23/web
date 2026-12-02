@@ -59,10 +59,10 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     company: "Caja Rural del Sur",
-    role: "Becario — Departamento de Sistemas",
+    role: "ETT — Departamento de Sistemas",
     location: "Sevilla",
-    period: "enero 2026 – actualidad",
-    startDate: "2026-01-01",
+    period: "sept. 2026 – actualidad",
+    startDate: "2026-09-01",
     endDate: null,
     summary:
       "Foco principal en ciberseguridad aplicada en entornos corporativos, en paralelo con ingeniería de datos y BI.",
@@ -84,6 +84,18 @@ export const experience: Experience[] = [
       "React",
       "Next.js",
     ],
+  },
+  {
+    company: "Caja Rural del Sur",
+    role: "Becario — Departamento de Sistemas",
+    location: "Sevilla",
+    period: "enero 2026 – agosto 2026",
+    startDate: "2026-01-01",
+    endDate: "2026-08-01",
+    summary:
+      "Incorporación al Departamento de Sistemas como becario, trabajando en ciberseguridad, ingeniería de datos y BI.",
+    bullets: [],
+    tags: ["Ciberseguridad", "Python", "ETL", "Power BI"],
   },
   {
     company: "ARUS Andalucía Racing Team",
